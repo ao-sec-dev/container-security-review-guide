@@ -1,0 +1,21 @@
+KubeLinter 0.8.3
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) resource shares host's network namespace (via hostNetwork=true). (check: host-network, remediation: Ensure the host's network namespace is not shared.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) The container "app" is using an invalid container image, "nginx:latest". Please use images that are not blocked by the `BlockList` criteria : [".*:(latest)$" "^[^:]*$" "(.*/[^:]+)$"] (check: latest-tag, remediation: Use a container image with a specific tag other than latest.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) object has 2 replicas but does not specify inter pod anti-affinity (check: no-anti-affinity, remediation: Specify anti-affinity in your pod specification to ensure that the orchestrator attempts to schedule replicas on different nodes. Using podAntiAffinity, specify a labelSelector that matches pods for the deployment, and set the topologyKey to kubernetes.io/hostname. Refer to https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity for details.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" does not have a read-only root file system (check: no-read-only-root-fs, remediation: Set readOnlyRootFilesystem to true in the container securityContext.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" is Privileged hence allows privilege escalation. (check: privilege-escalation-container, remediation: Ensure containers do not allow privilege escalation by setting allowPrivilegeEscalation=false, privileged=false and removing CAP_SYS_ADMIN capability. See https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ for more details.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" is privileged (check: privileged-container, remediation: Do not run your container as privileged unless it is required.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" is not set to runAsNonRoot (check: run-as-non-root, remediation: Set runAsUser to a non-zero number and runAsNonRoot to true in your pod or container securityContext. Refer to https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ for details.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" has cpu request 0 (check: unset-cpu-requirements, remediation: Set CPU requests for your container based on its requirements. Refer to https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits for details.)
+
+/Users/mranderson/Documents/new-repos/personal-site/repos/container-security-review-guide/examples/demo-platform/insecure/app.yaml: (object: team-a/demo-app apps/v1, Kind=Deployment) container "app" has memory limit 0 (check: unset-memory-requirements, remediation: Set memory limits for your container based on its requirements. Refer to https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits for details.)
+
+Error: found 9 lint errors
