@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-capabilities
+  namespace: team-example
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bad-capabilities
+  template:
+    metadata:
+      labels:
+        app: bad-capabilities
+    spec:
+      containers:
+        - name: app
+          image: nginxinc/nginx-unprivileged:1.27.5-alpine
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              add: ["NET_ADMIN"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi

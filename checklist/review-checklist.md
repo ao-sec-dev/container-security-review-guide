@@ -20,7 +20,7 @@ Review record: `templates/review-record.md`. Findings: `templates/finding.md`.
 - [ ] WL-01 (A) No privileged containers without a recorded exception.
 - [ ] WL-02 (A) `allowPrivilegeEscalation` is `false`.
 - [ ] WL-03 (A) Root filesystem is read-only, or an exception is recorded.
-- [ ] WL-04 (A) All Linux capabilities are dropped; each added capability is justified.
+- [ ] WL-04 (A) Drop `ALL` Linux capabilities (`capabilities.drop: ["ALL"]`); any added capability is justified.
 - [ ] WL-05 (A) No `hostPath`, `hostNetwork`, `hostPID` or `hostIPC` without approval.
 - [ ] WL-06 (A) CPU and memory limits are set on every container.
 

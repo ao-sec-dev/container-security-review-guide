@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  yaml-and-links:
+    name: Validate YAML and Markdown links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install --no-cache-dir pyyaml
+
+      - name: Validate YAML files
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys, yaml
+
+          errors = 0
+          for path in sorted(pathlib.Path(".").rglob("*.y*ml")):
+              if ".git" in path.parts:
+                  continue
+              try:
+                  with path.open("r", encoding="utf-8") as fh:
+                      list(yaml.safe_load_all(fh))
+              except yaml.YAMLError as exc:
+                  print(f"YAML error in {path}: {exc}", file=sys.stderr)
+                  errors += 1
+          if errors:
+              sys.exit(1)
+          print("All YAML files are valid.")
+          EOF
+
+      - name: Check relative Markdown links
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          errors = 0
+          for md in sorted(pathlib.Path(".").rglob("*.md")):
+              if ".git" in md.parts:
+                  continue
+              text = md.read_text(encoding="utf-8")
+              for match in link_re.finditer(text):
+                  target = match.group(1).strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = target.split("#", 1)[0]
+                  if not target_path:
+                      continue
+                  resolved = (md.parent / target_path).resolve()
+                  if not resolved.exists():
+                      print(f"Broken link in {md}: {target}", file=sys.stderr)
+                      errors += 1
+          if errors:
+              sys.exit(1)
+          print("All relative Markdown links resolve.")
+          EOF
+
+  kube-linter:
+    name: Run kube-linter on manifests
+    runs-on: ubuntu-latest
+    env:
+      KUBE_LINTER_VERSION: "0.8.3"
+      CHECKS: "latest-tag,run-as-non-root,privileged-container,privilege-escalation-container,no-read-only-root-fs,drop-net-raw-capability,host-network,host-pid,host-ipc,sensitive-host-mounts,docker-sock,unset-cpu-requirements,unset-memory-requirements,cluster-admin-role-binding,default-service-account,non-isolated-pod,env-var-secret"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install kube-linter
+        run: |
+          curl -sSL "https://github.com/stackrox/kube-linter/releases/download/v${KUBE_LINTER_VERSION}/kube-linter-linux.tar.gz" -o /tmp/kube-linter.tar.gz
+          tar -xzf /tmp/kube-linter.tar.gz -C /usr/local/bin kube-linter
+          kube-linter version
+
+      - name: Lint good manifests (expect pass)
+        run: |
+          kube-linter lint --do-not-auto-add-defaults --include "${CHECKS}" examples/manifests/good
+          kube-linter lint --do-not-auto-add-defaults --include "${CHECKS}" examples/demo-platform/hardened
+
+      - name: Lint bad manifests (expect fail)
+        run: |
+          for f in examples/manifests/bad/*.yaml; do
+            echo "Checking $f (expecting failure)..."
+            if kube-linter lint --do-not-auto-add-defaults --include "${CHECKS}" "$f"; then
+              echo "ERROR: $f unexpectedly passed kube-linter"
+              exit 1
+            fi
+          done
+
+  kubescape:
+    name: Run Kubescape NSA scan on good manifests
+    runs-on: ubuntu-latest
+    env:
+      KUBESCAPE_VERSION: "v4.0.21"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Kubescape
+        run: |
+          curl -sSL "https://github.com/kubescape/kubescape/releases/download/${KUBESCAPE_VERSION}/kubescape-ubuntu-latest" -o /usr/local/bin/kubescape
+          chmod +x /usr/local/bin/kubescape
+          kubescape version
+
+      - name: Scan good manifests (expect 100% compliance)
+        run: |
+          kubescape scan framework nsa examples/manifests/good --compliance-threshold 100
+          kubescape scan framework nsa examples/demo-platform/hardened --compliance-threshold 100

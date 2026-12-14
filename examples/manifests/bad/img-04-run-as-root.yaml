@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-run-as-root
+  namespace: team-example
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bad-run-as-root
+  template:
+    metadata:
+      labels:
+        app: bad-run-as-root
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27.5-alpine
+          securityContext:
+            runAsNonRoot: false
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi

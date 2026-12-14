@@ -9,10 +9,21 @@ Nothing here is a real environment. Names, namespaces and values are examples.
 
 ## Scope of this demo
 
-The demo checks manifests only. No live cluster was used. This means:
+The manifest results in `results/` were produced without a live cluster. This means:
 
-- Criteria about manifests and workloads (IMG, WL, IAM-02, NET-01, SEC-01, GOV-01) can be checked.
-- Criteria about the running cluster (CL-*), identity provider (IAM-04), secret rotation (SEC-03) and runtime detection (RT-*) are marked **not assessed** in the review record, with the reason.
+- Criteria about manifests and workloads (IMG, WL, IAM-02, NET-01, SEC-01, GOV-01) can be checked from the manifests alone.
+- Criteria about the running cluster (CL-*), identity provider (IAM-04), secret rotation (SEC-03) and runtime detection (RT-*) stay **not assessed** in the review records, with the reason.
+
+## Live cluster validation (Phase 1)
+
+A later Phase 1 lab run, on a local `kind` cluster with Calico (see [docs/cluster-testing-plan.md](../../docs/cluster-testing-plan.md)), added cluster evidence to the same review records. It does not change the manifest results; it confirms that the controls behave as described when enforced:
+
+- Pod Security Admission `restricted` rejects the insecure workload and admits the hardened one (IMG-04, WL-01, WL-02, WL-04, WL-05).
+- Calico enforces the default-deny NetworkPolicy and blocks traffic to the workload (NET-01).
+- A namespace ResourceQuota rejects pods without limits (GOV-01).
+- The hardened workload runs with a read-only root filesystem as a non-root user (WL-03).
+
+The raw lab output stays in `.local-lab/` (gitignored); the conclusions are cited in `review/findings/F-2026-010-net-01.md` and in both review records.
 
 ## How to reproduce it
 

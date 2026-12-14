@@ -4,6 +4,7 @@ This matrix shows which repository implements each criterion, and what artifact 
 
 Status:
 
+- **Implemented:** the artifact exists in the repository.
 - **Planned:** the artifact is designed, but the repository is not built yet.
 - **Gap:** no repository covers the criterion yet.
 - **Out of scope:** the criterion depends on something outside these repositories.
@@ -43,7 +44,7 @@ Status:
 | RT-01 | Runtime detection with alerts routed to an owner | `runtime-detection-lab` | `rules/`: Falco rules and an alert routing example | Planned |
 | RT-02 | Incident runbook exercised | `runtime-detection-lab` | `runbooks/`: incident runbook and exercise record | Planned |
 | GOV-01 | Namespaces with resource quotas | `k8s-policy-as-code` | `policies/kyverno/generate-resource-quota` | Planned |
-| GOV-02 | Exceptions with owner, reason and expiry | `container-security-review-guide` | `templates/exception-register.md`, not created yet | Gap |
+| GOV-02 | Exceptions with owner, reason and expiry | `container-security-review-guide` | `templates/exception-register.md` | Implemented |
 
 ## Summary
 
@@ -54,17 +55,17 @@ Status:
 | `secure-cicd-pipeline` | 6: IMG-02, IMG-05, IMG-06 (sign), SEC-01, CI-01, CI-02 |
 | `secrets-management-k8s` | 2: SEC-02, SEC-03 |
 | `runtime-detection-lab` | 2: RT-01, RT-02 |
-| `container-security-review-guide` | Defines all 32 criteria. Exception register planned |
+| `container-security-review-guide` | Defines all 32 criteria. Implements `GOV-02` (`templates/exception-register.md`) |
 | `legacy-to-cloud-migration` | No criterion implemented directly. Uses the criteria as acceptance gates for the target platform |
 
 ## Gaps and decisions
 
 1. **NET-02 (mTLS):** no repository covers it. Options: a new example in `terraform-secure-eks` with a service mesh, or a note that this criterion is out of scope for the portfolio.
-2. **GOV-02 (exceptions):** the review record has no exception register yet. Add `templates/exception-register.md` to the guide.
+2. **GOV-02 (exceptions):** `templates/exception-register.md` provides the exception register template for reviews.
 3. **IAM-04 (SSO with MFA):** the identity provider is outside the repositories. Keep it as evidence in the review.
 4. **Policy tool in CI (CI-01): resolved.** `secure-cicd-pipeline` uses Conftest, as planned in `PORTFOLIO-PLAN.md`. Conftest runs Rego on the Open Policy Agent engine, so OPA is used in CI. The decision is recorded in that repository's ADR 0001. Admission policies use Kyverno, and OPA is not deployed in the cluster. This guide contains no policy code.
 5. **Migration repository:** it applies IAM-03, CI-02 and CL-04 as acceptance gates when workloads move to the target platform.
 
 ## How to keep this current
 
-When a criterion or a repository changes, update the matrix in the same commit. Each row must have exactly one primary repository, and the summary counts must match the table.
+When a criterion or a repository changes, update the matrix in the same commit. Each row lists the primary repository (or repositories when a control spans build/CI and cluster admission or infrastructure, as with `IMG-06` and `NET-01`), and the summary counts must match the table.

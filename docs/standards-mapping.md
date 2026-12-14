@@ -31,10 +31,10 @@ Pin the exact version of each standard when the review is run. Record it in the 
 | Tool | Used for | Project status | License |
 |---|---|---|---|
 | Kubescape | Controls grouped into frameworks (NSA, MITRE, CIS). Scans running clusters and manifests | CNCF Incubating (since January 2025) | Apache-2.0 |
-| kube-linter | Manifest linting with default security checks | StackRox (Red Hat) | To confirm at install |
+| kube-linter | Manifest linting with default security checks | StackRox (Red Hat) | Apache-2.0 |
 | kube-bench | Runs the CIS Kubernetes Benchmark checks on nodes and the control plane | Aqua Security | Apache-2.0 |
 | Trivy | Image vulnerability scanning and secret scanning | Aqua Security | Apache-2.0 |
-| Gitleaks | Secret scanning in repositories | Open source | To confirm at install |
+| Gitleaks | Secret scanning in repositories | Open source (`gitleaks/gitleaks`) | MIT (CLI) |
 | Kyverno | Admission policies (implemented in `k8s-policy-as-code`) | CNCF Graduated (March 2026) | Apache-2.0 |
 | Falco | Runtime detection (implemented in `runtime-detection-lab`) | CNCF Graduated (February 2024) | Apache-2.0 |
 | Pod Security Admission | Enforces the Pod Security Standards | Built into Kubernetes | Apache-2.0 (Kubernetes) |
@@ -56,10 +56,10 @@ Columns: **Standards** lists the references. **OWASP-K** is the matching 2025 ri
 | IMG-04 | Image does not require root | PSS (Restricted, `runAsNonRoot`); NSA-CISA; OWASP-K | K01 | kube-linter `run-as-non-root`; Kubescape C-0013 (Non-root containers) | Automated |
 | IMG-05 | SBOM attached to every deployed image | NIST-800-190 (image); SLSA v1.0 (dependencies); OWASP-K | K07 | Syft generates the SBOM (SPDX or CycloneDX) in CI. `cosign verify-attestation` checks it is attached | Automated |
 | IMG-06 | Image signed and verified before admission | SLSA v1.0 (authentic provenance); NIST-800-190 (registry); OWASP-K | K04 | Kubescape C-0236 (Verify image signature) and C-0237 (Check if signature exists). Kyverno `verifyImages` for enforcement (planned) | Automated |
-| WL-01 | No privileged containers | PSS (Baseline); CIS-K8s; OWASP-K | K01 | kube-linter `privileged-container`; Kubescape C-0193, C-0213 | Automated |
+| WL-01 | No privileged containers | PSS (Baseline); CIS-K8s; OWASP-K | K01 | kube-linter `privileged-container`; Kubescape C-0057 (NSA), C-0193, C-0213 | Automated |
 | WL-02 | Privilege escalation disabled | PSS (Restricted); OWASP-K | K01 | kube-linter `privilege-escalation-container`; Kubescape C-0016 | Automated |
 | WL-03 | Read-only root filesystem | NIST-800-190 (container); OWASP-K | K01 | kube-linter `no-read-only-root-fs`; Kubescape C-0017 | Automated |
-| WL-04 | All capabilities dropped | PSS (Restricted, capabilities); OWASP-K | K01 | kube-linter `drop-net-raw-capability` (covers NET_RAW only); Kubescape C-0046, C-0200 | Partial |
+| WL-04 | Drop `ALL` capabilities (additions justified) | PSS (Restricted, capabilities); OWASP-K | K01 | kube-linter `drop-net-raw-capability` (covers NET_RAW only); Kubescape C-0046, C-0200 | Partial |
 | WL-05 | No host namespaces or host mounts | PSS (Baseline); CIS-K8s; NSA-CISA; OWASP-K | K01 | kube-linter `host-network`, `host-pid`, `host-ipc`, `sensitive-host-mounts`, `docker-sock`; Kubescape C-0038, C-0041, C-0045 | Automated |
 | WL-06 | CPU and memory limits set | OWASP-K | K01 | kube-linter `unset-cpu-requirements`, `unset-memory-requirements`; Kubescape C-0009, C-0270, C-0271 | Automated |
 | CL-01 | API server not open to the internet | CIS-K8s (control plane); NSA-CISA; OWASP-K | K06 | Kubescape C-0227 (EKS) and C-0247 (AKS) restrict control plane access; kube-bench control plane checks | Partial |
@@ -67,11 +67,11 @@ Columns: **Standards** lists the references. **OWASP-K** is the matching 2025 ri
 | CL-03 | Kubernetes version inside support window | OWASP-K | K07 | Kubescape C-0273 (Outdated Kubernetes version) | Automated |
 | CL-04 | Secrets encrypted at rest | CIS-K8s (etcd); NIST-800-190 (secrets); OWASP-K | K03 | kube-bench encryption configuration checks; Kubescape C-0244 (AKS) | Partial |
 | CL-05 | Node OS patched within the agreed window | NIST-800-190 (host OS); OWASP-K | K07 | No open-source check verifies patch level. Evidence from the node image and kubelet version | Manual |
-| IAM-01 | RBAC follows least privilege | NSA-CISA (authorization); CIS-K8s (RBAC); OWASP-K | K02 | Kubescape C-0035, C-0186, C-0187, C-0191, C-0015 | Automated |
-| IAM-02 | Default service account not used; token auto-mount off | CIS-K8s (service accounts); OWASP-K | K09 | Kubescape C-0189, C-0190, C-0034 | Automated |
+| IAM-01 | RBAC follows least privilege | NSA-CISA (authorization); CIS-K8s (RBAC); OWASP-K | K02 | kube-linter `cluster-admin-role-binding`; Kubescape C-0035, C-0186, C-0187, C-0191, C-0015 | Automated |
+| IAM-02 | Default service account not used; token auto-mount off | CIS-K8s (service accounts); OWASP-K | K09 | kube-linter `default-service-account`; Kubescape C-0189, C-0190, C-0034 | Automated |
 | IAM-03 | Federated identity instead of static cloud keys | OWASP-K | K08 | Kubescape C-0225 covers dedicated service accounts only. Federation needs review | Manual |
 | IAM-04 | Single sign-on with MFA to the orchestrator | NIST-800-190 (orchestrator authentication); OWASP-K | K09 | Identity provider evidence | Manual |
-| NET-01 | Each namespace has a default-deny NetworkPolicy | NSA-CISA (network separation); OWASP-K | K05 | Kubescape C-0205 (CNI supports policies), C-0206 (namespaces have policies), C-0260 (missing policy) | Automated |
+| NET-01 | Each namespace has a default-deny NetworkPolicy | NSA-CISA (network separation); OWASP-K | K05 | kube-linter `non-isolated-pod`; Kubescape C-0030 (NSA), C-0205, C-0206, C-0260 | Automated |
 | NET-02 | Sensitive service-to-service traffic encrypted | NSA-CISA; OWASP-K | K05 | Kubescape C-0263 (ingress uses TLS) and C-0231 (TLS on load balancers). No open-source check for mTLS yet | Partial |
 | SEC-01 | No secrets in repositories, manifests or images | NIST-800-190 (secrets not in images); OWASP-K | K03 | Gitleaks on repositories; Trivy secret scan on images; Kubescape C-0012; kube-linter `env-var-secret` | Automated |
 | SEC-02 | Workloads read secrets from an external manager | NIST-800-190 (runtime injection); OWASP-K | K03 | Kubescape C-0234 (consider external secret storage) | Partial |
@@ -99,6 +99,8 @@ Columns: **Standards** lists the references. **OWASP-K** is the matching 2025 ri
 - **Patch level (CL-05):** the manual evidence stays. An inventory check against the node image list is a possible addition.
 - **Build provenance (SLSA):** no criterion yet. Deferred by ADR 0003. Add it when the build platform can produce signed provenance.
 
-## Next step
+## Verification status
 
-Run each Automated check ID against test manifests in `examples/manifests/` (one good and one bad example per criterion), record the result, and update this table. A check is not counted as Automated until it has been run.
+Manifest-level checks in `examples/manifests/` (`IMG-03`, `IMG-04`, `WL-01` to `WL-06`, `IAM-01`, `IAM-02`, `NET-01`, `SEC-01`) have been run against good and bad test manifests with `kube-linter 0.8.3` and `Kubescape 4.0.21` (NSA framework). See [examples/manifests/README.md](../examples/manifests/README.md) for the recorded results, and `.github/workflows/ci.yml` for the automated CI runs.
+
+Criteria that depend on a CI pipeline, container registry, running cluster, or runtime daemon (`IMG-01`, `IMG-02`, `IMG-05`, `IMG-06`, `CL-03`, `CI-01`, `RT-01`) are verified in their respective portfolio repositories (`secure-cicd-pipeline`, `k8s-policy-as-code`, `terraform-secure-eks`, `runtime-detection-lab`).

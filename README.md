@@ -1,12 +1,16 @@
 # container-security-review-guide
 
-A checklist, threat model and review templates for security reviews of Kubernetes container platforms. It has no code. Each criterion can be checked by hand or by a policy engine.
+[![CI](https://github.com/ao-sec-dev/container-security-review-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/ao-sec-dev/container-security-review-guide/actions/workflows/ci.yml)
+
+A checklist, threat model and review templates for security reviews of Kubernetes container platforms. It has no application code, only Markdown and test manifests. Each criterion can be checked by hand or by a policy engine.
 
 ## Problem
 
 Container platform reviews often depend on the reviewer's experience. Two reviews of the same platform can reach different results, and the findings are hard to compare or repeat. This guide gives a shared set of criteria, a threat model, and templates for recording results.
 
 ## Architecture
+
+![Project architecture of container-security-review-guide](docs/images/project-architecture.svg)
 
 The reviewed platform is described in [docs/architecture.md](docs/architecture.md). The threat model is in [threat-model/stride.md](threat-model/stride.md).
 
@@ -26,12 +30,14 @@ Each criterion is mapped to public standards (CIS, NSA-CISA, NIST SP 800-190, Po
 
 ## How to use it
 
-1. Copy `templates/review-record.md` for the review.
+1. Copy `templates/review-record.md` for the review (and `templates/exception-register.md` to track any approved exceptions).
 2. Work through [checklist/review-checklist.md](checklist/review-checklist.md) and mark each criterion as pass, fail, exception, or not applicable.
 3. For each failure, open a finding from `templates/finding.md`.
 4. Record the overall decision in the review record.
 
 Use the criteria IDs in the review record, so results can be compared between reviews.
+
+For a worked example comparing an insecure and a hardened deployment, see [examples/demo-platform/README.md](examples/demo-platform/README.md). Test manifests for automated checks are in [examples/manifests/](examples/manifests/README.md).
 
 ## Benchmark version
 
@@ -39,8 +45,8 @@ The CIS references point to benchmark areas. Record the benchmark version used i
 
 ## Status
 
-Work in progress. The diagram in `docs/images/` is pending.
+Complete for the guide scope. The checklist, threat model, review templates, standards mapping, worked demo and CI checks are in place. The manifest-level checks are verified with kube-linter and Kubescape. Cluster-level criteria (CL-*), runtime detection and pipeline gates are tested in the portfolio repositories; the phased cluster plan is in [docs/cluster-testing-plan.md](docs/cluster-testing-plan.md).
 
 ## License
 
-Pending.
+MIT. See [LICENSE](LICENSE).

@@ -38,7 +38,7 @@ Out of scope: application code vulnerabilities (covered by SAST and DAST) and ph
 | WL-01 | No privileged containers, unless an exception is recorded. | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
 | WL-02 | Privilege escalation is disabled (`allowPrivilegeEscalation: false`). | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
 | WL-03 | The root filesystem is read-only, unless an exception is recorded. | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
-| WL-04 | All Linux capabilities are dropped. Any capability added is justified. | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
+| WL-04 | Drop `ALL` Linux capabilities (`capabilities.drop: ["ALL"]`); any capability explicitly added back is justified. | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
 | WL-05 | No `hostPath`, `hostNetwork`, `hostPID` or `hostIPC`, unless approved. | Automated (admission policy) | CIS Kubernetes Benchmark, Policies |
 | WL-06 | Every container sets CPU and memory limits. | Automated (admission policy) | Kubernetes resource management |
 

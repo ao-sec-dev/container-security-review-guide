@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-no-limits
+  namespace: team-example
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bad-no-limits
+  template:
+    metadata:
+      labels:
+        app: bad-no-limits
+    spec:
+      containers:
+        - name: app
+          image: nginxinc/nginx-unprivileged:1.27.5-alpine
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

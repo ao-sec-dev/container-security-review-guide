@@ -19,4 +19,8 @@ The six boundaries are listed in `threat-model/stride.md`: workstation to reposi
 
 ## Diagram
 
-Pending. The diagram goes in `docs/images/` as SVG or PNG, under 300 KB, with alt text in English and Spanish.
+![Reference architecture of a Kubernetes container platform](images/architecture.svg)
+
+Alt text (English): Reference architecture of a Kubernetes container platform. Developers push code to a repository. A CI/CD pipeline builds, scans and signs images, pushes them to a registry, and deploys to the cluster. Traffic enters through an ingress that terminates TLS. The control plane manages worker nodes, which run one namespace per team with a default-deny network policy and a resource quota. Secrets come from a secret manager, cloud access uses federated identity, and audit and runtime logs are stored outside the cluster. Six trust boundaries are marked B1 to B6.
+
+Texto alternativo (español): Arquitectura de referencia de una plataforma de contenedores en Kubernetes. Los desarrolladores envían código a un repositorio. Un pipeline de CI/CD construye, escanea y firma las imágenes, las envía a un registro y despliega en el clúster. El tráfico entra por un ingress que termina TLS. El plano de control administra los nodos de trabajo, que ejecutan un namespace por equipo con una política de red default-deny y una cuota de recursos. Los secretos vienen de un gestor de secretos, el acceso a la nube usa identidad federada, y los logs de auditoría y de runtime se guardan fuera del clúster. Los seis límites de confianza están marcados de B1 a B6.

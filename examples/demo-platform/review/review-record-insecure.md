@@ -23,19 +23,19 @@ Result values: `pass`, `fail`, `exception`, `not applicable`, `not assessed`. Fi
 | IMG-01 | not assessed | No registry allowlist in the demo scope. Image is nginx:latest from a public registry. | |
 | IMG-02 | not assessed | No CI pipeline in the demo scope. Image scan with Trivy not run. | |
 | IMG-03 | fail | latest tag (kube-linter latest-tag) | F-2026-001 |
-| IMG-04 | fail | runAsUser 0; Kubescape C-0013 failed | F-2026-002 |
+| IMG-04 | fail | runAsUser 0; Kubescape C-0013 failed. Rejected by PSA `restricted` in Phase 1 `kind` cluster (`docs/cluster-testing-plan.md`). | F-2026-002 |
 | IMG-05 | not assessed | No SBOM in the demo scope. | |
 | IMG-06 | not assessed | No image signing in the demo scope. | |
-| WL-01 | fail | privileged: true (kube-linter; Kubescape C-0057) | F-2026-003 |
-| WL-02 | fail | allowPrivilegeEscalation not false (kube-linter; Kubescape C-0016) | F-2026-004 |
+| WL-01 | fail | privileged: true (kube-linter; Kubescape C-0057). Rejected by PSA `restricted` in Phase 1 `kind` cluster. | F-2026-003 |
+| WL-02 | fail | allowPrivilegeEscalation not false (kube-linter; Kubescape C-0016). Rejected by PSA `restricted` in Phase 1 `kind` cluster. | F-2026-004 |
 | WL-03 | fail | Root filesystem writable (kube-linter; Kubescape C-0017) | F-2026-005 |
-| WL-04 | fail | Capabilities not dropped (manual; Kubescape C-0046 passed, partial coverage) | F-2026-006 |
-| WL-05 | fail | hostNetwork true (kube-linter; Kubescape C-0041) | F-2026-007 |
+| WL-04 | fail | Capabilities not dropped (manual; Kubescape C-0046 passed, partial coverage). Rejected by PSA `restricted` in Phase 1 `kind` cluster. | F-2026-006 |
+| WL-05 | fail | hostNetwork true (kube-linter; Kubescape C-0041). Rejected by PSA `restricted` in Phase 1 `kind` cluster. | F-2026-007 |
 | WL-06 | fail | No CPU or memory limits (kube-linter; Kubescape C-0270, C-0271) | F-2026-008 |
-| CL-01 | not assessed | Cluster-level. Baseline scan planned in docs/CLUSTER-LAB.md. | |
-| CL-02 | not assessed | Cluster-level. Baseline scan planned in docs/CLUSTER-LAB.md. | |
-| CL-03 | not assessed | Cluster-level. Baseline scan planned in docs/CLUSTER-LAB.md. | |
-| CL-04 | not assessed | Cluster-level. Baseline scan planned in docs/CLUSTER-LAB.md. | |
+| CL-01 | not assessed | Cluster-level. Phase 2/3 in `docs/cluster-testing-plan.md`; out of scope for this review. | |
+| CL-02 | not assessed | Cluster-level. Phase 2/3 in `docs/cluster-testing-plan.md`; out of scope for this review. | |
+| CL-03 | not assessed | Cluster-level. Phase 2/3 in `docs/cluster-testing-plan.md`; out of scope for this review. | |
+| CL-04 | not assessed | Cluster-level. Phase 2/3 in `docs/cluster-testing-plan.md`; out of scope for this review. | |
 | CL-05 | not assessed | Node patching is outside the demo scope. | |
 | IAM-01 | pass | No RBAC bindings in the manifests; Kubescape C-0035 (Administrative Roles) passed. | |
 | IAM-02 | fail | Default service account; token auto-mount not disabled (Kubescape C-0034) | F-2026-009 |

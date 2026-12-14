@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 650" width="1280" height="650" role="img" aria-labelledby="proj-title proj-desc">
+  <title id="proj-title">Project architecture of container-security-review-guide</title>
+  <desc id="proj-desc">Four-stage architecture of the container-security-review-guide repository. Stage 1 ingests public security standards, a STRIDE and MITRE ATT&amp;CK v18 threat model, and ADRs. Stage 2 defines 32 criteria across 9 domains and an ID-keyed review checklist. Stage 3 verifies controls through CI manifest checks with kube-linter and Kubescape, cluster tests with kind and Calico, and a worked insecure-to-hardened demo. Stage 4 produces auditable review records, findings, and an exception register, and traces all 32 criteria across the portfolio repositories.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-pass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6ecf7; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .eyebrow { font-size: 12px; font-weight: 700; fill: #38bdf8; letter-spacing: 0.8px; }
+    .title { font-size: 21px; font-weight: 700; fill: #e6ecf7; }
+    .stage-hdr { font-size: 12px; font-weight: 700; fill: #38bdf8; letter-spacing: 0.6px; }
+    .card-title { font-size: 15px; font-weight: 700; fill: #e6ecf7; }
+    .card-sub { font-size: 12.5px; fill: #9fb0cc; }
+    .card-path { font-size: 11.5px; fill: #38bdf8; }
+    .badge-txt { font-size: 11px; font-weight: 700; }
+    .panel { fill: #0f172a; stroke: #22304d; stroke-width: 1.5; }
+    .card { fill: #121b2e; stroke: #22304d; stroke-width: 1.4; }
+    .card-accent { fill: #121b2e; stroke: #38bdf8; stroke-width: 1.5; }
+    .card-pass { fill: #121b2e; stroke: #34d399; stroke-width: 1.5; }
+    .pill-pass { fill: rgba(52, 211, 153, 0.12); stroke: #34d399; stroke-width: 1; }
+    .pill-info { fill: rgba(56, 189, 248, 0.12); stroke: #38bdf8; stroke-width: 1; }
+    .pill-warn { fill: rgba(245, 158, 11, 0.12); stroke: #f59e0b; stroke-width: 1; }
+    .flow { fill: none; stroke: #38bdf8; stroke-width: 1.8; marker-end: url(#arrow); }
+    .flow-pass { fill: none; stroke: #34d399; stroke-width: 1.8; marker-end: url(#arrow-pass); }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1280" height="650" rx="12" fill="#0b1220"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="eyebrow mono">PROJECT ARCHITECTURE · CONTAINER-SECURITY-REVIEW-GUIDE</text>
+  <text x="32" y="66" class="title">From public security standards to repeatable Kubernetes platform audits</text>
+
+  <!-- Stage 1: Standards & Threats -->
+  <rect x="30" y="92" width="265" height="420" rx="10" class="panel"/>
+  <text x="46" y="116" class="stage-hdr mono">1 · STANDARDS &amp; THREATS</text>
+
+  <rect x="46" y="132" width="233" height="106" rx="8" class="card"/>
+  <text x="60" y="156" class="card-title">Public Standards</text>
+  <text x="60" y="178" class="card-sub">CIS K8s · NSA-CISA · NIST 800-190</text>
+  <text x="60" y="196" class="card-sub">PSS · OWASP K8s · SLSA v1.0</text>
+  <text x="60" y="222" class="card-path mono">docs/standards-mapping.md</text>
+
+  <rect x="46" y="254" width="233" height="114" rx="8" class="card"/>
+  <text x="60" y="278" class="card-title">STRIDE + ATT&amp;CK v18</text>
+  <text x="60" y="300" class="card-sub">10 platform components</text>
+  <text x="60" y="318" class="card-sub">6 trust boundaries (B1–B6)</text>
+  <text x="60" y="336" class="card-sub">15 mapped threat scenarios</text>
+  <text x="60" y="356" class="card-path mono">threat-model/stride.md</text>
+
+  <rect x="46" y="384" width="233" height="110" rx="8" class="card"/>
+  <text x="60" y="408" class="card-title">Architecture Decisions</text>
+  <text x="60" y="430" class="card-sub">ADR 0001: CIS + STRIDE basis</text>
+  <text x="60" y="448" class="card-sub">ADR 0002: ID-keyed Markdown</text>
+  <text x="60" y="466" class="card-sub">ADR 0003: SBOM + signing</text>
+  <text x="60" y="484" class="card-path mono">docs/decisions/</text>
+
+  <!-- Stage 2: Review Framework -->
+  <rect x="345" y="92" width="265" height="420" rx="10" class="panel"/>
+  <text x="361" y="116" class="stage-hdr mono">2 · REVIEW FRAMEWORK</text>
+
+  <rect x="361" y="132" width="233" height="186" rx="8" class="card-accent"/>
+  <text x="375" y="158" class="card-title">32 Security Criteria</text>
+  <text x="375" y="180" class="card-sub">9 control domains:</text>
+  <text x="375" y="200" class="card-sub mono">IMG · WL · CL · IAM · NET</text>
+  <text x="375" y="218" class="card-sub mono">SEC · CI · RT · GOV</text>
+  <rect x="375" y="234" width="96" height="22" rx="4" class="pill-pass"/>
+  <text x="423" y="249" text-anchor="middle" class="badge-txt mono" style="fill:#34d399">17 Automated</text>
+  <rect x="479" y="234" width="84" height="22" rx="4" class="pill-info"/>
+  <text x="521" y="249" text-anchor="middle" class="badge-txt mono" style="fill:#38bdf8">8 Partial</text>
+  <rect x="375" y="264" width="96" height="22" rx="4" class="pill-warn"/>
+  <text x="423" y="279" text-anchor="middle" class="badge-txt mono" style="fill:#f59e0b">7 Manual</text>
+  <text x="375" y="306" class="card-path mono">docs/criteria.md</text>
+
+  <rect x="361" y="334" width="233" height="160" rx="8" class="card"/>
+  <text x="375" y="360" class="card-title">Review Checklist</text>
+  <text x="375" y="382" class="card-sub">One item per criterion ID</text>
+  <text x="375" y="400" class="card-sub">States: pass · fail · exception</text>
+  <text x="375" y="418" class="card-sub">not applicable · not assessed</text>
+  <text x="375" y="446" class="card-sub">Enables cross-review diffs</text>
+  <text x="375" y="480" class="card-path mono">checklist/review-checklist.md</text>
+
+  <!-- Stage 3: Verification Gates -->
+  <rect x="660" y="92" width="275" height="420" rx="10" class="panel"/>
+  <text x="676" y="116" class="stage-hdr mono">3 · VERIFICATION GATES</text>
+
+  <rect x="676" y="132" width="243" height="114" rx="8" class="card-pass"/>
+  <text x="690" y="156" class="card-title">CI &amp; Manifest Checks</text>
+  <text x="690" y="178" class="card-sub">kube-linter 0.8.3 · Kubescape 4.0.21</text>
+  <text x="690" y="196" class="card-sub">Good vs bad manifests tested</text>
+  <text x="690" y="214" class="card-sub">YAML &amp; Markdown link checks</text>
+  <text x="690" y="234" class="card-path mono">.github/workflows/ci.yml</text>
+
+  <rect x="676" y="262" width="243" height="112" rx="8" class="card"/>
+  <text x="690" y="286" class="card-title">Cluster Validation</text>
+  <text x="690" y="308" class="card-sub">Phase 1: kind + Calico CNI</text>
+  <text x="690" y="326" class="card-sub">PSA restricted · default-deny</text>
+  <text x="690" y="344" class="card-sub">ResourceQuota enforcement</text>
+  <text x="690" y="362" class="card-path mono">docs/cluster-testing-plan.md</text>
+
+  <rect x="676" y="390" width="243" height="104" rx="8" class="card"/>
+  <text x="690" y="414" class="card-title">Worked Demo Platform</text>
+  <text x="690" y="436" class="card-sub">Insecure (45%) → Hardened (100%)</text>
+  <text x="690" y="454" class="card-sub">12 findings · 2 timed exceptions</text>
+  <text x="690" y="482" class="card-path mono">examples/demo-platform/</text>
+
+  <!-- Stage 4: Audit Outputs & Traceability -->
+  <rect x="985" y="92" width="265" height="420" rx="10" class="panel"/>
+  <text x="1001" y="116" class="stage-hdr mono">4 · OUTPUTS &amp; TRACEABILITY</text>
+
+  <rect x="1001" y="132" width="233" height="162" rx="8" class="card-accent"/>
+  <text x="1015" y="156" class="card-title">Audit Templates</text>
+  <text x="1015" y="180" class="card-sub">• Review record &amp; sign-off</text>
+  <text x="1015" y="200" class="card-sub">• Findings (F-YYYY-NNN)</text>
+  <text x="1015" y="220" class="card-sub">• Exception register (GOV-02):</text>
+  <text x="1025" y="238" class="card-sub">owner · reason · expiry date</text>
+  <text x="1015" y="280" class="card-path mono">templates/</text>
+
+  <rect x="1001" y="310" width="233" height="184" rx="8" class="card"/>
+  <text x="1015" y="334" class="card-title">Portfolio Traceability</text>
+  <text x="1015" y="356" class="card-sub">Maps all 32 criteria to:</text>
+  <text x="1015" y="378" class="card-sub mono">k8s-policy-as-code (13)</text>
+  <text x="1015" y="396" class="card-sub mono">terraform-secure-eks (8)</text>
+  <text x="1015" y="414" class="card-sub mono">secure-cicd-pipeline (6)</text>
+  <text x="1015" y="432" class="card-sub mono">secrets-management-k8s (2)</text>
+  <text x="1015" y="450" class="card-sub mono">runtime-detection-lab (2)</text>
+  <text x="1015" y="480" class="card-path mono">docs/traceability.md</text>
+
+  <!-- Connecting Arrows -->
+  <path d="M295,185 H345" class="flow"/>
+  <path d="M295,311 H345" class="flow"/>
+  <path d="M295,439 H345" class="flow"/>
+
+  <path d="M610,189 H660" class="flow-pass"/>
+  <path d="M610,318 H660" class="flow"/>
+  <path d="M610,439 H660" class="flow"/>
+
+  <path d="M935,213 H985" class="flow-pass"/>
+  <path d="M935,402 H985" class="flow"/>
+
+  <!-- Footer Summary -->
+  <rect x="30" y="534" width="1220" height="88" rx="10" class="panel"/>
+  <text x="50" y="562" class="card-title">Design principle: no application code — policy, evidence, and repeatability</text>
+  <text x="50" y="586" class="card-sub">Every criterion has a stable ID, a public standard reference, a verification method, and a portfolio repository owner.</text>
+  <text x="50" y="606" class="card-sub">Reviewers record deterministic pass/fail/exception outcomes backed by automated scanner output and cluster evidence.</text>
+  <rect x="1030" y="556" width="198" height="44" rx="6" class="pill-pass"/>
+  <text x="1129" y="575" text-anchor="middle" class="badge-txt mono" style="fill:#34d399">DEMO SCORE</text>
+  <text x="1129" y="592" text-anchor="middle" class="badge-txt mono" style="fill:#e6ecf7">45% → 100% (NSA)</text>
+</svg>

@@ -2,7 +2,7 @@
 
 This model describes a generic Kubernetes platform. It is a reference for reviews, not a description of any real environment.
 
-Each threat is mapped to a technique in the MITRE ATT&CK Matrix for Containers, version 18 (October 2025 release). Techniques marked † are Enterprise techniques that are also used against containers. They have not been checked against the Containers matrix in this revision, and must be confirmed before publishing.
+Each threat is mapped to a technique in the MITRE ATT&CK Matrix for Containers, version 18 (October 2025 release). Techniques marked † are Enterprise techniques that also apply to container platforms (supply chain, network/ingress, credentials, and host/log tampering) and have been verified against MITRE ATT&CK.
 
 ## Scope and assumptions
 
@@ -61,4 +61,4 @@ Each threat is mapped to a technique in the MITRE ATT&CK Matrix for Containers, 
 - Each row points to criteria IDs in `docs/criteria.md`. A failing criterion shows which threats are open.
 - The ATT&CK column shows what an attacker would try. It is the link to detections in `runtime-detection-lab`, where Falco rules cover the Execution and Escape to Host techniques.
 - Add a row when the platform adds a component or a trust boundary, and record the change in an ADR.
-- Before publishing, check every † entry against the matrix, and update the version if the ATT&CK release changes.
+- Update the ATT&CK version note if the matrix release changes.
