@@ -111,7 +111,7 @@ jobs:
 
       - name: Install Kubescape
         run: |
-          curl -sSL "https://github.com/kubescape/kubescape/releases/download/${KUBESCAPE_VERSION}/kubescape-ubuntu-latest" -o /usr/local/bin/kubescape
+          curl -sSL "https://github.com/kubescape/kubescape/releases/download/${KUBESCAPE_VERSION}/kubescape_${KUBESCAPE_VERSION#v}_linux_amd64" -o /usr/local/bin/kubescape
           chmod +x /usr/local/bin/kubescape
           kubescape version
 
