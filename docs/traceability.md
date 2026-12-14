@@ -37,8 +37,8 @@ Status:
 | NET-01 | Default-deny NetworkPolicy per namespace | `k8s-policy-as-code`, `terraform-secure-eks` | `policies/kyverno/generate-default-deny-networkpolicy`; `modules/eks`: network policy enabled in the VPC CNI | Planned |
 | NET-02 | Encrypted service-to-service traffic | None yet | A mesh or mTLS example would be needed | Gap |
 | SEC-01 | No secrets in repositories or images | `secure-cicd-pipeline` | CI job with Gitleaks and a Trivy secret scan | Planned |
-| SEC-02 | Workloads read secrets from an external manager | `secrets-management-k8s` | `deploy/`: External Secrets Operator manifests | Planned |
-| SEC-03 | Rotation documented and tested | `secrets-management-k8s` | `docs/`: rotation runbook and test record | Planned |
+| SEC-02 | Workloads read secrets from an external manager | `secrets-management-k8s` | `deploy/`: External Secrets Operator manifests; `examples/`: hardened consumer | Implemented |
+| SEC-03 | Rotation documented and tested | `secrets-management-k8s` | `docs/rotation.md`, `docs/rotation-test-record.md` | Implemented |
 | CI-01 | Manifests checked before deployment | `secure-cicd-pipeline` | CI gate: kube-linter and Kubescape scans, plus Conftest policies in `policies/` ([ADR 0001](https://github.com/ao-sec-dev/secure-cicd-pipeline/blob/main/docs/decisions/0001-use-conftest-for-ci-policy-checks.md)) | Planned |
 | CI-02 | No manual production changes | `secure-cicd-pipeline` | Deploy job limited to a protected environment | Planned |
 | RT-01 | Runtime detection with alerts routed to an owner | `runtime-detection-lab` | `rules/`: Falco rules and an alert routing example | Planned |
@@ -48,7 +48,7 @@ Status:
 
 ## Summary
 
-| Repository | Criteria implemented (planned) |
+| Repository | Criteria implemented (or planned) |
 |---|---|
 | `k8s-policy-as-code` | 13: IMG-01, IMG-03, IMG-04, IMG-06 (verify), WL-01 to WL-06, IAM-02, NET-01 (part), GOV-01 |
 | `terraform-secure-eks` | 8: CL-01 to CL-05, IAM-01, IAM-03, NET-01 (part) |
